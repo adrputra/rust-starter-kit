@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO outbox (tenant_id, event_type, payload, occurred_at, available_at)\n        VALUES ($1, $2, $3, $4, $4)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Jsonb",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a0f4170da6eb392adbd73082cbb0b642deb6925962ab01714004c3b0b4be5e1f"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE outbox SET locked_until = now() - interval '1 second' WHERE seq = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "263d253ea17eb3203fb2ae0a5c946faf4868c2bf0cfc6d57a573fd043dd3b542"
+}

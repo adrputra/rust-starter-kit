@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE outbox\n        SET attempts = attempts + 1,\n            last_error = $3,\n            dead_at = now(),\n            locked_by = NULL,\n            locked_until = NULL,\n            lease_id = NULL\n        WHERE seq = $1 AND lease_id = $2 AND processed_at IS NULL AND dead_at IS NULL\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d3cfac7e3edf550b92a50e959a781e30a698e7a40895b7f2129e6e72b6464956"
+}

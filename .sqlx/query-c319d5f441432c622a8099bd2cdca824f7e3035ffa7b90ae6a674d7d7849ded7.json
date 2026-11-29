@@ -1,0 +1,55 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH due AS (\n            SELECT seq\n            FROM outbox\n            WHERE processed_at IS NULL\n              AND dead_at IS NULL\n              AND available_at <= now()\n              AND (locked_until IS NULL OR locked_until < now())\n            ORDER BY seq\n            LIMIT $1\n            FOR UPDATE SKIP LOCKED\n        )\n        UPDATE outbox AS event\n        SET locked_by = $2, locked_until = $3, lease_id = $4\n        FROM due\n        WHERE event.seq = due.seq\n        RETURNING event.seq, event.tenant_id, event.event_type, event.payload,\n                  event.attempts, COALESCE(event.lease_id, $4) AS \"lease_id!\"\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "seq",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "tenant_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "event_type",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "payload",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 4,
+        "name": "attempts",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "lease_id!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Timestamptz",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "c319d5f441432c622a8099bd2cdca824f7e3035ffa7b90ae6a674d7d7849ded7"
+}

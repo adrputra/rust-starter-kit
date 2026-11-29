@@ -1,0 +1,5 @@
+[env]
+# Compile against the checked-in .sqlx metadata so a fresh clone builds without
+# a database. Override from the shell when refreshing the cache:
+#   SQLX_OFFLINE=false cargo sqlx prepare --workspace -- --all-targets
+SQLX_OFFLINE = "true"
